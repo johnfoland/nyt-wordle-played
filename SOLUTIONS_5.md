@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-11-28  
-**Total Games:** 1989
+**Last Updated:** 2026-11-29  
+**Total Games:** 1990
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #1989:** PEONY
 
 **Game #1988:** WOOZY
 
