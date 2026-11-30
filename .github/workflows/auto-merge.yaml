@@ -67,13 +67,21 @@ jobs:
 
               core.info(`Merging PR #${pr.number} for game #${gameNumber}...`);
 
-              // Merge PR with merge commit
-              const mergeResult = await github.rest.pulls.merge({
-                owner: context.repo.owner,
-                repo: context.repo.repo,
-                pull_number: pr.number,
-                merge_method: "merge",
-              });
+              // Merge PR with merge commit. The master ruleset refuses the merge
+              // while the required game number check is failing or missing;
+              // skip that PR and keep going with the rest.
+              let mergeResult;
+              try {
+                mergeResult = await github.rest.pulls.merge({
+                  owner: context.repo.owner,
+                  repo: context.repo.repo,
+                  pull_number: pr.number,
+                  merge_method: "merge",
+                });
+              } catch (error) {
+                core.warning(`Could not merge PR #${pr.number} for game #${gameNumber}: ${error.message}`);
+                continue;
+              }
 
               core.info(`PR #${pr.number} merged as commit ${mergeResult.data.sha}.`);
               mergedCount++;
