@@ -1,0 +1,105 @@
+name: Check game numbers
+
+# Fails when a played_<N>.json file skips or repeats a game number between 0
+# and its latest game, or when its played_count does not match the games it
+# lists.
+#
+# The "Protect master" ruleset requires this job (check-game-numbers) to pass.
+# Game PRs are opened by the auto-pr workflow with GITHUB_TOKEN, which does not
+# fire pull_request events, so the check also runs on pushes to game branches,
+# and auto-pr dispatches it for the "Sync SOLUTIONS_5.md" commit it pushes.
+
+on:
+  push:
+    branches:
+      - master
+      - "game-*_*"
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  check-game-numbers:
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v6
+
+      - name: Check for gaps in game numbers
+        run: |
+          python3 << 'EOF'
+          import glob
+          import json
+          import sys
+
+
+          def ranges(numbers):
+              """Collapse sorted numbers into 'a-b' ranges for readable output."""
+              out = []
+              start = prev = numbers[0]
+              for n in numbers[1:] + [None]:
+                  if n is None or n != prev + 1:
+                      out.append(str(start) if start == prev else f"{start}-{prev}")
+                      start = n
+                  prev = n
+              return ", ".join(out)
+
+
+          def check(path):
+              """Return a list of problems found in one played_<N>.json file."""
+              errors = []
+
+              # json.load keeps only the last of any duplicate keys, so report
+              # duplicates while parsing instead of losing them.
+              def no_duplicate_keys(pairs):
+                  keys = [k for k, _ in pairs]
+                  dupes = sorted({k for k in keys if keys.count(k) > 1})
+                  if dupes:
+                      errors.append(f"Duplicate keys: {', '.join(dupes)}")
+                  return dict(pairs)
+
+              with open(path) as f:
+                  data = json.load(f, object_pairs_hook=no_duplicate_keys)
+              played = data.get("played") or {}
+
+              bad = [k for k in played if not k.isdigit()]
+              if bad:
+                  errors.append(f"Game numbers that are not integers: {', '.join(bad)}")
+
+              numbers = sorted(int(k) for k in played if k.isdigit())
+              if not numbers:
+                  return errors + ["No games listed"]
+
+              latest = numbers[-1]
+              missing = sorted(set(range(latest + 1)) - set(numbers))
+              if missing:
+                  errors.append(
+                      f"Missing {len(missing)} game number(s) up to #{latest}: {ranges(missing)}"
+                  )
+
+              if data.get("played_count") != len(played):
+                  errors.append(
+                      f"played_count is {data.get('played_count')} but {len(played)} games are listed"
+                  )
+
+              if not errors:
+                  print(f"{path}: games #0-#{latest} all present ({len(played)} games)")
+              return errors
+
+
+          files = sorted(glob.glob("played_*.json"))
+          if not files:
+              print("::error::No played_*.json files found")
+              sys.exit(1)
+
+          failed = False
+          for path in files:
+              for message in check(path):
+                  print(f"::error file={path}::{message}")
+                  failed = True
+
+          sys.exit(1 if failed else 0)
+          EOF

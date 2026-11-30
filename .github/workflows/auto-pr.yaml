@@ -10,6 +10,7 @@ jobs:
     runs-on: ubuntu-latest
 
     permissions:
+      actions: write
       contents: write
       pull-requests: write
 
@@ -20,6 +21,9 @@ jobs:
           fetch-depth: 0
 
       - name: Sync SOLUTIONS_5.md from played_5.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           python3 << 'EOF'
           import json
@@ -65,6 +69,11 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "Sync SOLUTIONS_5.md"
             git push
+
+            # Pushes made with GITHUB_TOKEN don't start workflows, so run the
+            # required game number check on the new head commit by hand.
+            # Without it the PR can never pass the master ruleset.
+            gh workflow run check-game-numbers.yaml --ref "$BRANCH_NAME"
           fi
 
       - name: Create or update PR for this branch
