@@ -5,13 +5,19 @@ on:
     branches:
       - "game-*_*"
 
+# The sync commit below is pushed with SYNC_PUSH_TOKEN, so it starts this
+# workflow again on the same branch. Run one at a time per branch so the second
+# run sees the PR the first one opened instead of racing to open it too.
+concurrency:
+  group: auto-pr-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   create-pr:
     runs-on: ubuntu-latest
 
     permissions:
-      actions: write
-      contents: write
+      contents: read
       pull-requests: write
 
     steps:
@@ -19,11 +25,14 @@ jobs:
         uses: actions/checkout@v6
         with:
           fetch-depth: 0
+          # A push made with GITHUB_TOKEN starts no workflows, so the required
+          # game number check would never run on the sync commit and the PR
+          # could never pass the master ruleset. A push made with this
+          # fine-grained token (Contents: read and write on this repo) fires a
+          # normal push event, and check-game-numbers runs on it.
+          token: ${{ secrets.SYNC_PUSH_TOKEN }}
 
       - name: Sync SOLUTIONS_5.md from played_5.json
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          BRANCH_NAME: ${{ github.ref_name }}
         run: |
           python3 << 'EOF'
           import json
@@ -69,11 +78,6 @@ jobs:
           if ! git diff --staged --quiet; then
             git commit -m "Sync SOLUTIONS_5.md"
             git push
-
-            # Pushes made with GITHUB_TOKEN don't start workflows, so run the
-            # required game number check on the new head commit by hand.
-            # Without it the PR can never pass the master ruleset.
-            gh workflow run check-game-numbers.yaml --ref "$BRANCH_NAME"
           fi
 
       - name: Create or update PR for this branch

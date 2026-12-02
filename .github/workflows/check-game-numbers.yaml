@@ -7,8 +7,9 @@ name: Check game numbers
 # The "Protect master" ruleset requires this job (check-game-numbers) to pass.
 # It runs on pushes to every branch, so a PR from a branch in this repo gets
 # the check on its head commit. auto-pr pushes its "Sync SOLUTIONS_5.md"
-# commit with GITHUB_TOKEN, which starts no workflows, so it dispatches this
-# workflow for that commit instead.
+# commit with SYNC_PUSH_TOKEN rather than GITHUB_TOKEN so that the push starts
+# this workflow. A workflow_dispatch run would not do: GitHub leaves dispatched
+# runs out of a commit's status checks, so they never satisfy the ruleset.
 #
 # There is deliberately no pull_request trigger. Game PRs are opened by
 # github-actions[bot], and GitHub holds pull_request runs for those PRs until a
