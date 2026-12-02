@@ -88,18 +88,19 @@ The repository implements a time-delayed merge strategy to balance data freshnes
          │
          ▼
 ┌─────────────────┐
-│  13-Hour Delay  │ Cron: */45 * * * * (every 45 minutes)
+│ Cloudflare cron │ Worker in worker/, cron: 2 11 * * * (11:02 UTC daily)
+│                 │ Dispatches auto-merge.yaml
 └────────┬────────┘
          │
          ▼
 ┌─────────────────┐
-│ Auto-Merge Job  │ Triggered by: schedule + workflow_dispatch
+│ Auto-Merge Job  │ Triggered by: workflow_dispatch (Worker or by hand)
 │  (.github/      │ Logic:
 │   workflows/    │  1. Query open PRs with 'auto-merge-delayed' label
 │   auto-merge.   │  2. Filter game-* branches
-│   yaml)         │  3. Calculate PR age (created_at → now)
-└────────┬────────┘  4. If age ≥ 13 hours: merge PR
-         │           5. Create GitHub Release (tag: game number)
+│   yaml)         │  3. Work out the puzzle date from the game number
+└────────┬────────┘  4. If the puzzle day has ended everywhere: merge PR
+         │           5. Request the release workflow
          │
          ▼
 ┌─────────────────┐
@@ -116,11 +117,17 @@ The repository implements a time-delayed merge strategy to balance data freshnes
 - Example: `game-1649_20251224`
 - Regex: `^game-(\d+)_`
 
-**Delay Mechanism:**
+**Merge Time:**
 
-- **Configurable**: `DELAY_HOURS` environment variable (default: 13)
-- **Calculation**: `(Date.now() - PR.created_at) / 3600000 >= DELAY_HOURS`
-- **Rationale**: 13 hours provides global coverage across time zones while maintaining daily update cadence
+- **Puzzle date**: game #0 was the puzzle for 19 June 2021, so game N is for 19 June 2021 + N days
+- **Merge time**: 11:00 UTC the day after the puzzle date, which is midnight in UTC−11 (American Samoa, Niue), the last inhabited time zone; it has no daylight saving
+- **Trigger**: GitHub starts scheduled workflows hours late, so a Cloudflare Worker cron dispatches `auto-merge.yaml` at 11:02 UTC instead of a GitHub schedule. Because the workflow checks the date itself, a day the Worker fails loses nothing: the next day's run merges both PRs. A game PR still open after 11:02 UTC means the Worker needs attention; run the workflow by hand to merge sooner
+
+**Worker setup** (in `worker/`):
+
+1. Create a fine-grained GitHub token limited to this repository with **Actions: read and write**
+2. `npm install`, then `npx wrangler secret put GITHUB_TOKEN` and paste the token
+3. `npm run deploy`
 
 **Merge Strategy:**
 
@@ -136,7 +143,7 @@ The repository implements a time-delayed merge strategy to balance data freshnes
 
 ### Spoiler Prevention
 
-The 13-hour delay ensures solutions remain embargoed on the `master` branch until most players worldwide have had opportunity to complete the puzzle. Solutions exist in feature branches immediately but are not indexed or easily discoverable until merge.
+Merging only after the puzzle day has ended in every inhabited time zone keeps solutions off the `master` branch while anyone can still be playing that puzzle. Solutions exist in feature branches immediately but are not indexed or easily discoverable until merge.
 
 ## License
 
