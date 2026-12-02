@@ -94,7 +94,7 @@ The repository implements a time-delayed merge strategy to balance data freshnes
          │
          ▼
 ┌─────────────────┐
-│ Auto-Merge Job  │ Triggered by: workflow_dispatch (Worker), schedule (backstop)
+│ Auto-Merge Job  │ Triggered by: workflow_dispatch (Worker or by hand)
 │  (.github/      │ Logic:
 │   workflows/    │  1. Query open PRs with 'auto-merge-delayed' label
 │   auto-merge.   │  2. Filter game-* branches
@@ -121,7 +121,7 @@ The repository implements a time-delayed merge strategy to balance data freshnes
 
 - **Puzzle date**: game #0 was the puzzle for 19 June 2021, so game N is for 19 June 2021 + N days
 - **Merge time**: 11:00 UTC the day after the puzzle date, which is midnight in UTC−11 (American Samoa, Niue), the last inhabited time zone; it has no daylight saving
-- **Trigger**: GitHub starts scheduled workflows hours late, so a Cloudflare Worker cron dispatches `auto-merge.yaml` at 11:02 UTC. The workflow's hourly schedule stays as a backstop for a day the Worker fails; because the workflow checks the date itself, a late run still merges the right PRs
+- **Trigger**: GitHub starts scheduled workflows hours late, so a Cloudflare Worker cron dispatches `auto-merge.yaml` at 11:02 UTC instead of a GitHub schedule. Because the workflow checks the date itself, a day the Worker fails loses nothing: the next day's run merges both PRs. A game PR still open after 11:02 UTC means the Worker needs attention; run the workflow by hand to merge sooner
 
 **Worker setup** (in `worker/`):
 

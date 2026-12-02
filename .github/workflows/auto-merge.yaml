@@ -5,14 +5,13 @@ name: Auto-merge game result PRs after the puzzle day ends
 # the puzzle for date D is live until 11:00 UTC on D+1.
 #
 # The Cloudflare Worker in worker/ dispatches this workflow at 11:02 UTC every
-# day, which is what makes merges land on time. The schedule below is only a
-# backstop for a day the Worker fails: GitHub starts scheduled runs hours late,
-# but since this workflow checks the date itself, a late run still merges the
-# right PRs, and a run with nothing due does nothing.
+# day. There is deliberately no schedule: GitHub starts scheduled runs hours
+# late. Since this workflow checks the date itself, a day the Worker fails
+# loses nothing: the next day's run merges both PRs, and a PR still open after
+# 11:02 UTC is the sign that the Worker needs attention. Run the workflow by
+# hand to merge sooner.
 
 on:
-  schedule:
-    - cron: "37 * * * *"
   workflow_dispatch:
 
 jobs:
