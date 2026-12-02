@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "nyt-wordle-auto-merge",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "observability": { "enabled": true },
+  "workers_dev": false,
+  "triggers": {
+    // 11:02 UTC: two minutes after the puzzle day ends in UTC-11, the last
+    // inhabited time zone. auto-merge.yaml checks the time itself, so the
+    // margin only guards against the trigger firing a moment early.
+    "crons": ["2 11 * * *"]
+  },
+  "vars": {
+    "GITHUB_REPO": "johnfoland/nyt-wordle-played",
+    "WORKFLOW_FILE": "auto-merge.yaml",
+    "WORKFLOW_REF": "master"
+  },
+  "secrets": {
+    // Set with `npx wrangler secret put GITHUB_TOKEN`: a fine-grained GitHub
+    // token limited to this repository with Actions: read and write.
+    "required": ["GITHUB_TOKEN"]
+  }
+}

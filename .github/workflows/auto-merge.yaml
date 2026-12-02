@@ -1,8 +1,18 @@
-name: Auto-merge game result PRs after delay
+name: Auto-merge game result PRs after the puzzle day ends
+
+# Merges each game PR once its puzzle's day has ended in every inhabited time
+# zone. The last one is UTC-11 (American Samoa, Niue; no daylight saving), so
+# the puzzle for date D is live until 11:00 UTC on D+1.
+#
+# The Cloudflare Worker in worker/ dispatches this workflow at 11:02 UTC every
+# day, which is what makes merges land on time. The schedule below is only a
+# backstop for a day the Worker fails: GitHub starts scheduled runs hours late,
+# but since this workflow checks the date itself, a late run still merges the
+# right PRs, and a run with nothing due does nothing.
 
 on:
   schedule:
-    - cron: "*/45 * * * *"
+    - cron: "37 * * * *"
   workflow_dispatch:
 
 jobs:
@@ -14,15 +24,18 @@ jobs:
       contents: write
       pull-requests: write
 
-    env:
-      DELAY_HOURS: "13"
-
     steps:
       - name: Auto-merge
         uses: actions/github-script@v8
         with:
           script: |
-            const delayHours = parseFloat(process.env.DELAY_HOURS || "24");
+            // Wordle #0 was the puzzle for 19 June 2021, and each game is one
+            // day later than the one before it.
+            const GAME_ZERO = Date.UTC(2021, 5, 19);
+            const DAY_MS = 24 * 3600 * 1000;
+            // The puzzle day ends at midnight in UTC-11, 11:00 UTC the next day.
+            const mergeTime = (game) => new Date(GAME_ZERO + (game + 1) * DAY_MS + 11 * 3600 * 1000);
+
             const now = new Date();
             let mergedCount = 0;
 
@@ -53,14 +66,10 @@ jobs:
               }
               const gameNumber = match[1];
 
-              const createdAt = new Date(pr.created_at);
-              const ageHours = (now - createdAt) / 36e5; // ms → hours
-
-              if (ageHours < delayHours) {
+              const due = mergeTime(Number(gameNumber));
+              if (now < due) {
                 core.info(
-                  `PR #${pr.number} not old enough yet (${ageHours.toFixed(
-                    2
-                  )}h < ${delayHours}h)`
+                  `PR #${pr.number} for game #${gameNumber} is due at ${due.toISOString()}; not merging yet.`
                 );
                 continue;
               }
