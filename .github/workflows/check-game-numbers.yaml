@@ -10,6 +10,12 @@ name: Check game numbers
 # commit with GITHUB_TOKEN, which starts no workflows, so it dispatches this
 # workflow for that commit instead.
 #
+# A dispatched run's check run does not count toward the ruleset: GitHub leaves
+# workflow_dispatch runs out of a commit's status checks. So a dispatched run
+# also reports its result as a check-game-numbers commit status, which does
+# count. It is posted with GITHUB_TOKEN, so it comes from the github-actions
+# app that the ruleset expects.
+#
 # There is deliberately no pull_request trigger. Game PRs are opened by
 # github-actions[bot], and GitHub holds pull_request runs for those PRs until a
 # maintainer approves them. The held run, which has no jobs, replaces the
@@ -27,12 +33,14 @@ jobs:
 
     permissions:
       contents: read
+      statuses: write
 
     steps:
       - name: Checkout
         uses: actions/checkout@v6
 
       - name: Check for gaps in game numbers
+        id: check
         run: |
           python3 << 'EOF'
           import glob
@@ -107,3 +115,15 @@ jobs:
 
           sys.exit(1 if failed else 0)
           EOF
+
+      - name: Report the result as a commit status
+        if: always() && github.event_name == 'workflow_dispatch'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STATE: ${{ steps.check.outcome == 'success' && 'success' || 'failure' }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
+            -f state="$STATE" \
+            -f context=check-game-numbers \
+            -f description="Game number check: $STATE" \
+            -f target_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
