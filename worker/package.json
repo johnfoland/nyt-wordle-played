@@ -11,5 +11,10 @@
   "devDependencies": {
     "typescript": "^7.0.2",
     "wrangler": "^4.170.0"
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "workerd": true,
+    "fsevents": true
   }
 }
