@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-01  
-**Total Games:** 1992
+**Last Updated:** 2026-12-02  
+**Total Games:** 1993
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #1992:** DORKY
 
 **Game #1991:** SAUCE
 
