@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-05  
-**Total Games:** 1996
+**Last Updated:** 2026-12-06  
+**Total Games:** 1997
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #1996:** RALLY
 
 **Game #1995:** CRESS
 
