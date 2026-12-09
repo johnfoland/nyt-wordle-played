@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-08  
-**Total Games:** 1999
+**Last Updated:** 2026-12-09  
+**Total Games:** 2000
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #1999:** QUIET
 
 **Game #1998:** SMOKY
 
