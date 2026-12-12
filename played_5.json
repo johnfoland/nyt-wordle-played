@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-11",
-    "played_count": 2002,
+    "last_update": "2026-12-12",
+    "played_count": 2003,
     "played": {
+        "2002": "AGAVE",
         "2001": "ZILCH",
         "2000": "SAPPY",
         "1999": "QUIET",
