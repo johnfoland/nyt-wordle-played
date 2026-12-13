@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-11  
-**Total Games:** 2002
+**Last Updated:** 2026-12-12  
+**Total Games:** 2003
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #2002:** AGAVE
 
 **Game #2001:** ZILCH
 
