@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-14  
-**Total Games:** 2005
+**Last Updated:** 2026-12-15  
+**Total Games:** 2006
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #2005:** AFIRE
 
 **Game #2004:** VISTA
 

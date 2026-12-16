@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-14",
-    "played_count": 2005,
+    "last_update": "2026-12-15",
+    "played_count": 2006,
     "played": {
+        "2005": "AFIRE",
         "2004": "VISTA",
         "2003": "REMAP",
         "2002": "AGAVE",
