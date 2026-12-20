@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-18",
-    "played_count": 2009,
+    "last_update": "2026-12-20",
+    "played_count": 2010,
     "played": {
+        "2009": "STUCK",
         "2008": "TREAD",
         "2007": "VROOM",
         "2006": "LAYUP",
