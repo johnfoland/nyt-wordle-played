@@ -8,10 +8,11 @@ The repository employs a variant-aware naming convention to support multiple Wor
 
 - **`played_<N>.json`**: Machine-readable JSON data for N-letter variants
 - **`SOLUTIONS_<N>.md`**: Human-readable markdown for N-letter variants
+- **`repeats_<N>.json`**: Machine-readable JSON list of repeated solutions for N-letter variants
 
 Currently tracking:
 
-- **5-letter variant**: `played_5.json` and `SOLUTIONS_5.md` (standard NYT Wordle)
+- **5-letter variant**: `played_5.json`, `SOLUTIONS_5.md` and `repeats_5.json` (standard NYT Wordle)
 
 This architecture allows seamless addition of future variants (e.g., `played_6.json` for 6-letter games) without breaking existing integrations or requiring schema migrations.
 
@@ -66,6 +67,53 @@ Human-readable format for documentation, archival, and non-programmatic use case
 
 The markdown files are automatically synchronized with their JSON counterparts during the automated merge workflow, ensuring data consistency across formats.
 
+### Repeats Format: [`repeats_5.json`](./repeats_5.json)
+
+Every game whose solution had already been used, generated from `played_5.json` by [`scripts/build_repeats.py`](./scripts/build_repeats.py):
+
+**Schema:**
+
+```typescript
+{
+  info: string;                  // Dataset description
+  last_update: string;           // Copied from played_5.json (YYYY-MM-DD)
+  repeat_count: number;          // Total repeats listed
+  repeats: {                     // Newest first
+    game: number;                // Game that repeated a solution
+    date: string;                // Puzzle date of that game (YYYY-MM-DD)
+    word: string;                // The repeated solution
+    previous_game: number;       // Most recent earlier game with the same solution
+    days_since_previous: number; // Days between the two games
+    occurrence: number;          // 2 for the first repeat, 3 for a third appearance, ...
+  }[];
+}
+```
+
+**Example:**
+
+```json
+{
+    "info": "Repeated NYT Wordle solutions",
+    "last_update": "2026-12-22",
+    "repeat_count": 34,
+    "repeats": [
+        {
+            "game": 2012,
+            "date": "2026-12-22",
+            "word": "DOZEN",
+            "previous_game": 129,
+            "days_since_previous": 1883,
+            "occurrence": 2
+        }
+    ]
+}
+```
+
+**Usage:**
+
+- `python3 scripts/build_repeats.py` rebuilds the whole file; do not edit it by hand
+- `python3 scripts/build_repeats.py --check` compares `repeats` and `repeat_count` with `played_5.json`, ignoring `last_update`. The game number check runs it: a mismatch fails on `master` and is only a warning on other branches
+
 ## CI/CD Pipeline & Anti-Spoiler Mechanism
 
 The repository implements a time-delayed merge strategy to balance data freshness with spoiler prevention:
@@ -83,8 +131,10 @@ The repository implements a time-delayed merge strategy to balance data freshnes
 │  (.github/      │ Actions:
 │   workflows/    │  1. Checkout branch
 │   auto-pr.yaml) │  2. Generate SOLUTIONS_<N>.md from played_<N>.json
-└────────┬────────┘  3. Commit markdown file
-         │           4. Create PR with 'auto-merge-delayed' label
+│                 │  3. Generate repeats_<N>.json from played_<N>.json
+│                 │     (on failure: warn and carry on without it)
+└────────┬────────┘  4. Commit the generated files
+         │           5. Create PR with 'auto-merge-delayed' label
          │
          ▼
 ┌─────────────────┐
@@ -104,7 +154,7 @@ The repository implements a time-delayed merge strategy to balance data freshnes
          │
          ▼
 ┌─────────────────┐
-│  Master Branch  │ Contains: played_5.json + SOLUTIONS_5.md
+│  Master Branch  │ Contains: played_5.json + SOLUTIONS_5.md + repeats_5.json
 │   + Release     │ Tagged: <game_number>
 └─────────────────┘
 ```
@@ -133,7 +183,7 @@ The repository implements a time-delayed merge strategy to balance data freshnes
 
 - Method: `merge` (creates merge commit, preserves branch history)
 - Target: `master` branch
-- Atomic: Both JSON and markdown files merged simultaneously
+- Atomic: JSON, markdown and repeats files merged simultaneously
 
 **Release Automation:**
 

@@ -2,7 +2,9 @@ name: Check game numbers
 
 # Fails when a played_<N>.json file skips or repeats a game number between 0
 # and its latest game, or when its played_count does not match the games it
-# lists.
+# lists. On master it also fails when repeats_5.json does not match
+# played_5.json; on any other branch that is only a warning, because the commit
+# that starts a game branch never has an up-to-date repeats_5.json.
 #
 # The "Protect master" ruleset requires this job (check-game-numbers) to pass.
 # It runs on pushes to every branch, so a PR from a branch in this repo gets
@@ -116,11 +118,21 @@ jobs:
           sys.exit(1 if failed else 0)
           EOF
 
+      - name: Check repeats_5.json
+        env:
+          LEVEL: ${{ github.ref == 'refs/heads/master' && 'error' || 'warning' }}
+        run: |
+          # A missing script or file counts as a mismatch.
+          if ! python3 scripts/build_repeats.py --check; then
+            echo "::$LEVEL::repeats_5.json is not up to date with played_5.json; run scripts/build_repeats.py"
+            if [ "$LEVEL" = error ]; then exit 1; fi
+          fi
+
       - name: Report the result as a commit status
         if: always() && github.event_name == 'workflow_dispatch'
         env:
           GH_TOKEN: ${{ github.token }}
-          STATE: ${{ steps.check.outcome == 'success' && 'success' || 'failure' }}
+          STATE: ${{ job.status == 'success' && 'success' || 'failure' }}
         run: |
           gh api "repos/$GITHUB_REPOSITORY/statuses/$GITHUB_SHA" \
             -f state="$STATE" \
