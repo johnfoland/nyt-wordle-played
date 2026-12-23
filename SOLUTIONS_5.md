@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-22  
-**Total Games:** 2013
+**Last Updated:** 2026-12-23  
+**Total Games:** 2014
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #2013:** HEDGE
 
 **Game #2012:** DOZEN
 
