@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-21",
-    "played_count": 2012,
+    "last_update": "2026-12-22",
+    "played_count": 2013,
     "played": {
+        "2012": "DOZEN",
         "2011": "FLUSH",
         "2010": "NEXUS",
         "2009": "STUCK",
