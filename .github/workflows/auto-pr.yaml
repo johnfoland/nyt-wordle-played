@@ -20,7 +20,7 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Sync SOLUTIONS_5.md from played_5.json
+      - name: Sync SOLUTIONS_5.md and repeats_5.json from played_5.json
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           BRANCH_NAME: ${{ github.ref_name }}
@@ -60,12 +60,19 @@ jobs:
           print(f"Synced SOLUTIONS_5.md with {len(sorted_games)} solutions")
           EOF
           
-          # Add SOLUTIONS_5.md as a new commit on top of the original
+          # Add the generated files as a new commit on top of the original
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add SOLUTIONS_5.md
+
+          # repeats_5.json goes into the same commit. A problem with it must
+          # never stop a game: warn and carry on. The next game branch builds
+          # the whole file again.
+          if ! { python3 scripts/build_repeats.py && git add repeats_5.json; }; then
+            echo "::warning::Could not update repeats_5.json; continuing without it"
+          fi
           
-          # Only commit if there are changes to SOLUTIONS_5.md
+          # Only commit if there are changes to the generated files
           if ! git diff --staged --quiet; then
             git commit -m "Sync SOLUTIONS_5.md"
             git push

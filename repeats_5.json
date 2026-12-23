@@ -1,0 +1,279 @@
+{
+    "info": "Repeated NYT Wordle solutions",
+    "last_update": "2026-12-22",
+    "repeat_count": 34,
+    "repeats": [
+        {
+            "game": 2012,
+            "date": "2026-12-22",
+            "word": "DOZEN",
+            "previous_game": 129,
+            "days_since_previous": 1883,
+            "occurrence": 2
+        },
+        {
+            "game": 1999,
+            "date": "2026-12-09",
+            "word": "QUIET",
+            "previous_game": 16,
+            "days_since_previous": 1983,
+            "occurrence": 2
+        },
+        {
+            "game": 1985,
+            "date": "2026-11-25",
+            "word": "SPICY",
+            "previous_game": 103,
+            "days_since_previous": 1882,
+            "occurrence": 2
+        },
+        {
+            "game": 1978,
+            "date": "2026-11-18",
+            "word": "BLURT",
+            "previous_game": 139,
+            "days_since_previous": 1839,
+            "occurrence": 2
+        },
+        {
+            "game": 1968,
+            "date": "2026-11-08",
+            "word": "FIRST",
+            "previous_game": 56,
+            "days_since_previous": 1912,
+            "occurrence": 2
+        },
+        {
+            "game": 1958,
+            "date": "2026-10-29",
+            "word": "MOTOR",
+            "previous_game": 111,
+            "days_since_previous": 1847,
+            "occurrence": 2
+        },
+        {
+            "game": 1948,
+            "date": "2026-10-19",
+            "word": "STINK",
+            "previous_game": 14,
+            "days_since_previous": 1934,
+            "occurrence": 2
+        },
+        {
+            "game": 1938,
+            "date": "2026-10-09",
+            "word": "MAJOR",
+            "previous_game": 20,
+            "days_since_previous": 1918,
+            "occurrence": 2
+        },
+        {
+            "game": 1936,
+            "date": "2026-10-07",
+            "word": "PROVE",
+            "previous_game": 163,
+            "days_since_previous": 1773,
+            "occurrence": 2
+        },
+        {
+            "game": 1922,
+            "date": "2026-09-23",
+            "word": "FORTH",
+            "previous_game": 55,
+            "days_since_previous": 1867,
+            "occurrence": 2
+        },
+        {
+            "game": 1912,
+            "date": "2026-09-13",
+            "word": "FOCUS",
+            "previous_game": 267,
+            "days_since_previous": 1645,
+            "occurrence": 2
+        },
+        {
+            "game": 1893,
+            "date": "2026-08-25",
+            "word": "CLICK",
+            "previous_game": 134,
+            "days_since_previous": 1759,
+            "occurrence": 2
+        },
+        {
+            "game": 1889,
+            "date": "2026-08-21",
+            "word": "TRACE",
+            "previous_game": 179,
+            "days_since_previous": 1710,
+            "occurrence": 2
+        },
+        {
+            "game": 1875,
+            "date": "2026-08-07",
+            "word": "FEIGN",
+            "previous_game": 19,
+            "days_since_previous": 1856,
+            "occurrence": 2
+        },
+        {
+            "game": 1874,
+            "date": "2026-08-06",
+            "word": "GRIPE",
+            "previous_game": 187,
+            "days_since_previous": 1687,
+            "occurrence": 2
+        },
+        {
+            "game": 1867,
+            "date": "2026-07-30",
+            "word": "FLUME",
+            "previous_game": 68,
+            "days_since_previous": 1799,
+            "occurrence": 2
+        },
+        {
+            "game": 1850,
+            "date": "2026-07-13",
+            "word": "STOUT",
+            "previous_game": 65,
+            "days_since_previous": 1785,
+            "occurrence": 2
+        },
+        {
+            "game": 1840,
+            "date": "2026-07-03",
+            "word": "BATON",
+            "previous_game": 183,
+            "days_since_previous": 1657,
+            "occurrence": 2
+        },
+        {
+            "game": 1833,
+            "date": "2026-06-26",
+            "word": "ACUTE",
+            "previous_game": 190,
+            "days_since_previous": 1643,
+            "occurrence": 2
+        },
+        {
+            "game": 1819,
+            "date": "2026-06-12",
+            "word": "BREAK",
+            "previous_game": 172,
+            "days_since_previous": 1647,
+            "occurrence": 2
+        },
+        {
+            "game": 1814,
+            "date": "2026-06-07",
+            "word": "THUMB",
+            "previous_game": 115,
+            "days_since_previous": 1699,
+            "occurrence": 2
+        },
+        {
+            "game": 1806,
+            "date": "2026-05-30",
+            "word": "SMILE",
+            "previous_game": 830,
+            "days_since_previous": 976,
+            "occurrence": 2
+        },
+        {
+            "game": 1797,
+            "date": "2026-05-21",
+            "word": "AGREE",
+            "previous_game": 70,
+            "days_since_previous": 1727,
+            "occurrence": 2
+        },
+        {
+            "game": 1788,
+            "date": "2026-05-12",
+            "word": "CLOCK",
+            "previous_game": 160,
+            "days_since_previous": 1628,
+            "occurrence": 2
+        },
+        {
+            "game": 1778,
+            "date": "2026-05-02",
+            "word": "BRING",
+            "previous_game": 164,
+            "days_since_previous": 1614,
+            "occurrence": 2
+        },
+        {
+            "game": 1765,
+            "date": "2026-04-19",
+            "word": "STAND",
+            "previous_game": 57,
+            "days_since_previous": 1708,
+            "occurrence": 2
+        },
+        {
+            "game": 1750,
+            "date": "2026-04-04",
+            "word": "SANDY",
+            "previous_game": 1226,
+            "days_since_previous": 524,
+            "occurrence": 2
+        },
+        {
+            "game": 1745,
+            "date": "2026-03-30",
+            "word": "COMET",
+            "previous_game": 122,
+            "days_since_previous": 1623,
+            "occurrence": 2
+        },
+        {
+            "game": 1742,
+            "date": "2026-03-27",
+            "word": "IVORY",
+            "previous_game": 59,
+            "days_since_previous": 1683,
+            "occurrence": 2
+        },
+        {
+            "game": 1730,
+            "date": "2026-03-15",
+            "word": "GRADE",
+            "previous_game": 15,
+            "days_since_previous": 1715,
+            "occurrence": 2
+        },
+        {
+            "game": 1718,
+            "date": "2026-03-03",
+            "word": "LINEN",
+            "previous_game": 51,
+            "days_since_previous": 1667,
+            "occurrence": 2
+        },
+        {
+            "game": 1708,
+            "date": "2026-02-21",
+            "word": "AWAKE",
+            "previous_game": 4,
+            "days_since_previous": 1704,
+            "occurrence": 2
+        },
+        {
+            "game": 1704,
+            "date": "2026-02-17",
+            "word": "SQUAD",
+            "previous_game": 296,
+            "days_since_previous": 1408,
+            "occurrence": 2
+        },
+        {
+            "game": 1689,
+            "date": "2026-02-02",
+            "word": "CIGAR",
+            "previous_game": 0,
+            "days_since_previous": 1689,
+            "occurrence": 2
+        }
+    ]
+}
