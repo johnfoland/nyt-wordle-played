@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-23",
-    "played_count": 2014,
+    "last_update": "2026-12-24",
+    "played_count": 2015,
     "played": {
+        "2014": "ABODE",
         "2013": "HEDGE",
         "2012": "DOZEN",
         "2011": "FLUSH",
