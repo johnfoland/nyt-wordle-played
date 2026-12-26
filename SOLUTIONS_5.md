@@ -1,13 +1,15 @@
 # New York Times Wordle Solutions (5-Letter Variant)
 
-**Last Updated:** 2026-12-25  
-**Total Games:** 2016
+**Last Updated:** 2026-12-26  
+**Total Games:** 2017
 
 This file contains all historical solutions for the 5-letter NYT Wordle variant, listed in reverse chronological order (newest first).
 
 ---
 
 ## Solutions
+
+**Game #2016:** REACT
 
 **Game #2015:** SWIFT
 
