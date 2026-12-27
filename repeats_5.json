@@ -1,8 +1,16 @@
 {
     "info": "Repeated NYT Wordle solutions",
-    "last_update": "2026-12-25",
-    "repeat_count": 34,
+    "last_update": "2026-12-26",
+    "repeat_count": 35,
     "repeats": [
+        {
+            "game": 2016,
+            "date": "2026-12-26",
+            "word": "REACT",
+            "previous_game": 28,
+            "days_since_previous": 1988,
+            "occurrence": 2
+        },
         {
             "game": 2012,
             "date": "2026-12-22",
