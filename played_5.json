@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-28",
-    "played_count": 2019,
+    "last_update": "2026-12-29",
+    "played_count": 2020,
     "played": {
+        "2019": "IMPLY",
         "2018": "SLEET",
         "2017": "GUILT",
         "2016": "REACT",
