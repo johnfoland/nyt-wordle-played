@@ -1,8 +1,9 @@
 {
     "info": "Played NYT Wordle solutions",
-    "last_update": "2026-12-31",
-    "played_count": 2022,
+    "last_update": "2027-01-01",
+    "played_count": 2023,
     "played": {
+        "2022": "LYRIC",
         "2021": "SHINY",
         "2020": "TIMID",
         "2019": "IMPLY",
